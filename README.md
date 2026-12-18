@@ -1,37 +1,40 @@
 # MuseOS FireGuard v2.1 (`museos-fireguard-fast`)
 
-[![MuseOS FireGuard v2.1 CI](https://github.com/ibrahimadel-ai/museos-fireguard-fast/actions/workflows/fireguard.yml/badge.svg)](https://github.com/ibrahimadel-ai/museos-fireguard-fast/actions/workflows/fireguard.yml)
-[![License: MIT](https://img.shields.io/badge/License-MIT-0F766E.svg)](LICENSE)
-[![Zero Dependencies](https://img.shields.io/badge/Python-3.11%2B%20Stdlib%20Only-1D4ED8.svg)](#5-second-verification-zero-api-keys-required)
+[[https://github.com/ibrahimadel-ai/museos-fireguard-fast/actions/workflows/fireguard.yml/badge.svg]](https://github.com/ibrahimadel-ai/museos-fireguard-fast/actions/workflows/fireguard.yml)
+[[https://img.shields.io/badge/Firewall-%3C1ms%200B--RAM-10B981.svg]](#5-second-verification-zero-api-keys-required)
+[[https://img.shields.io/badge/Languages-Python%20%2B%20TS%2FJS-1D4ED8.svg]](#covered-vulnerability-classes-0b-disk-ram)
+[[https://img.shields.io/badge/License-MIT-0F766E.svg]](LICENSE)
+[[https://img.shields.io/badge/Python-3.11%2B%20Stdlib%20Only-334155.svg]](#5-second-verification-zero-api-keys-required)
 
-> **Seatbelts for Autonomous Coding Agents:** Sub-millisecond deterministic security firewall (`<1ms`, `0B-Disk RAM`) for **Python + TypeScript/JavaScript**, paired with a **Fireworks Nexus Multi-Model Open-Weight Router**, **Runtime Egress Allowlist**, **Pre-Deploy Guard Hook**, **Optional Nebius ConTree Sandbox Adapter**, **3 Zero-Auth Agent-Native Gateways** (`/llms.txt`, REST API, `/mcp`), and a **5-Stage Independent Verification Judge**.
+**Seatbelts for Autonomous Coding Agents:** Sub-millisecond deterministic security firewall (`<1ms`, `0B-Disk RAM`) for **Python + TypeScript/JavaScript**, paired with a **Fireworks Nexus Multi-Model Open-Weight Router**, **Runtime Egress Allowlist**, **Pre-Deploy Guard Hook**, **Optional Nebius ConTree Sandbox Adapter**, **3 Zero-Auth Agent-Native Gateways** (`/llms.txt`, REST API, `/mcp`), and a **5-Stage Independent Verification Judge**.
 
 Built by **[MuseOS Labs](https://museoslabs.xyz)** (`ibrahim@museoslabs.xyz`) for the **Fireworks Ultra-fast Buildathon (Startup Track)**.
 
-## Why FireGuard? (Plain English)
+[docs/fireguard-demo.png]
 
-AI coding agents write code fast — and introduce critical vulnerabilities just as fast (hardcoded API keys, SQL injection, unsafe `eval()`, XSS sinks, unapproved fund transfers, PII leaks). Asking the same LLM *"is your code safe?"* fails because models from the same family suffer from agreement bias.
+> [!IMPORTANT]
+> **Why FireGuard? (Plain English)**
+> AI coding agents write code fast — and introduce critical vulnerabilities just as fast (hardcoded API keys, SQL injection, unsafe `eval()`, XSS sinks, unapproved fund transfers, PII leaks). Asking the same LLM *"is your code safe?"* fails because models from the same family suffer from agreement bias.
+>
+> **MuseOS FireGuard v2.1** solves this with two speeds and zero lock-in:
+> 1. **Deterministic Code Firewall (`<1ms`, `0B-Disk RAM`):** Catches **10 Python vulnerability classes + 6 TypeScript/JavaScript vulnerability classes** strictly in RAM (`io.BytesIO`) before a single byte touches disk or production.
+> 2. **Fireworks Nexus Open-Weight Router + 5-Stage Independent Judge:** Routes remediation across **4 open-weight models** (`DeepSeek V3.1` -> `Llama 3.3 70B` -> `Qwen3 Coder` -> `Kimi K2`) with automatic failover, enforces a strict **Runtime Egress Allowlist**, verifies the patched code via **AST parsing + `<1ms` re-scan + optional Cross-Provider LLM Judge + optional Nebius ConTree Linux VM Sandbox**, and logs every run to `lessons.md` and `eval_corpus.jsonl`.
 
-**MuseOS FireGuard v2.1** solves this with two speeds and zero lock-in:
-1. **Deterministic Code Firewall (`<1ms`, `0B-Disk RAM`):** Catches **10 Python vulnerability classes + 6 TypeScript/JavaScript vulnerability classes** strictly in RAM (`io.BytesIO`) before a single byte touches disk or production.
-2. **Fireworks Nexus Open-Weight Router + 5-Stage Independent Judge:** Routes remediation across **4 open-weight models** (`DeepSeek V3.1` -> `Llama 3.3 70B` -> `Qwen3 Coder` -> `Kimi K2`) with automatic failover, enforces a strict **Runtime Egress Allowlist**, verifies the patched code via **AST parsing + `<1ms` re-scan + optional Cross-Provider LLM Judge + optional Nebius ConTree Linux VM Sandbox**, and logs every run to `lessons.md` and `eval_corpus.jsonl`.
+> [!TIP]
+> **5-Second Verification (Zero API Keys Required)**
+> Pure Python 3 standard library — zero external `pip install` needed:
+> ```bash
+> # 1. Full 10-gate Python scan, remediation, AST verify & judge (<1ms RAM)
+> python3 main.py --verify --offline
+>
+> # 2. Multi-language TypeScript / JavaScript 6-gate RAM scan (<0.1ms)
+> python3 main.py --verify-js
+>
+> # 3. Optional Nebius ConTree Sandbox adapter & egress allowlist self-test
+> python3 sandbox_adapter.py
+> ```
 
-## 5-Second Verification (Zero API Keys Required)
-
-Pure Python 3 standard library — zero external pip installs needed:
-
-```bash
-# 1. Full 10-gate Python scan, remediation, AST verify & judge (<1ms RAM)
-python3 main.py --verify --offline
-
-# 2. Multi-language TypeScript / JavaScript 6-gate RAM scan (<0.1ms)
-python3 main.py --verify-js
-
-# 3. Optional Nebius ConTree Sandbox adapter & egress allowlist self-test
-python3 sandbox_adapter.py
-```
-
-### 1-Line Programmatic Import
+## 1-Line Programmatic Import
 
 ```python
 from fireguard_engine import guard_code
@@ -40,21 +43,21 @@ report = guard_code(untrusted_python_code, mode="offline")
 print(report["judge"]["stage4_judge_verdict"])  # PASS
 ```
 
-### Live Fireworks Nexus Multi-Model Router
+## Live Fireworks Nexus Multi-Model Router
 
 ```bash
 export FIREWORKS_API_KEY="fw_your_key_here"
 python3 main.py --live
 ```
 
-### Pre-Deploy CI/CD Gate (`hooks/pre-deploy-guard.json` & `.github/workflows/fireguard.yml`)
+## Pre-Deploy CI/CD Gate (`hooks/pre-deploy-guard.json` & `.github/workflows/fireguard.yml`)
 
 ```bash
 python3 main.py --pre-deploy samples/vulnerable_agent.py  # Exits 1 (blocked)
 python3 main.py --pre-deploy samples/vulnerable_agent.ts  # Exits 1 (blocked)
 ```
 
-### Split-Screen Demo + 3 Agent-Native Gateways (Zero Auth)
+## Split-Screen Demo + 3 Agent-Native Gateways (Zero Auth)
 
 ```bash
 python3 main.py --serve --port 8080
@@ -69,7 +72,7 @@ python3 main.py --serve --port 8080
 Example MCP `tools/list` call:
 
 ```bash
-curl -s -X POST http://127.0.0.1:8080/mcp \
+curl -s -X POST [http://127.0.0.1:8080/mcp](http://127.0.0.1:8080/mcp) \
   -H "Content-Type: application/json" \
   -d '{"jsonrpc":"2.0","id":1,"method":"tools/list"}'
 ```
