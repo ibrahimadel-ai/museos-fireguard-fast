@@ -1,0 +1,45 @@
+name: MuseOS FireGuard v2.1 CI
+
+on:
+  push:
+    branches: ["main", "master"]
+  pull_request:
+
+jobs:
+  verify-fireguard:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Run 5-Second Offline Python Benchmark (10/10 Gates)
+        run: python3 main.py --verify --offline
+
+      - name: Run Sub-Millisecond TypeScript/JavaScript RAM Audit
+        run: python3 main.py --verify-js
+
+      - name: Verify Pre-Deploy Gate Blocks Vulnerable Python Agent
+        run: |
+          if python3 main.py --pre-deploy samples/vulnerable_agent.py; then
+            echo "ERROR: Expected pre-deploy gate to block vulnerable Python file"
+            exit 1
+          else
+            echo "PASS: Pre-deploy gate blocked vulnerable Python file"
+          fi
+
+      - name: Verify Pre-Deploy Gate Blocks Vulnerable TypeScript Agent
+        run: |
+          if python3 main.py --pre-deploy samples/vulnerable_agent.ts; then
+            echo "ERROR: Expected pre-deploy gate to block vulnerable TypeScript file"
+            exit 1
+          else
+            echo "PASS: Pre-deploy gate blocked vulnerable TypeScript file"
+          fi
+
+      - name: Verify Optional Nebius ConTree Sandbox Adapter & Egress Guard
+        run: python3 sandbox_adapter.py
