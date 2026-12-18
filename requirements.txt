@@ -1,0 +1,2 @@
+# Zero mandatory third-party dependencies for --verify --offline and --serve!
+# Python 3.9+ standard library only (urllib, ast, io, re, json, http.server).
