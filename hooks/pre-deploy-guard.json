@@ -1,0 +1,16 @@
+{
+  "name": "museos-fireguard-pre-deploy-guard",
+  "version": "2.0.0",
+  "trigger": "pre-push / pre-deploy",
+  "policy": "BLOCK_ON_ANY_FINDING",
+  "disk_writes_bytes": 0,
+  "command": "python3 main.py --pre-deploy",
+  "egress_allowlist": [
+    "api.fireworks.ai"
+  ],
+  "enforced_gates": [
+    "FG-01", "FG-02", "FG-03", "FG-04", "FG-05",
+    "FG-06", "FG-07", "FG-08", "FG-09", "FG-10"
+  ],
+  "ci_example": "python3 main.py --pre-deploy src/agent.py || exit 1"
+}
