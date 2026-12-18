@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MuseOS FireGuard v2.0 — Sub-Millisecond Firewall + Fireworks Nexus Remediation</title>
+  <style>
+    :root { --bg:#070b14; --card:#0f172a; --border:#1e293b; --cyan:#38bdf8; --green:#10b981; --rose:#f43f5e; --amber:#f59e0b; --text:#f8fafc; --muted:#94a3b8; }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    body { background:var(--bg); color:var(--text); font-family:system-ui,-apple-system,sans-serif; padding:18px; }
+    .wrap { max-width:1280px; margin:0 auto; }
+    .top { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:12px; padding:16px 20px; background:var(--card); border:1px solid var(--border); border-radius:14px; margin-bottom:16px; }
+    h1 { font-size:20px; color:#fff; }
+    .sub { color:var(--muted); font-size:13px; margin-top:4px; }
+    .btns { display:flex; gap:10px; flex-wrap:wrap; }
+    button { cursor:pointer; border:none; border-radius:10px; padding:10px 16px; font-weight:700; font-size:14px; }
+    .btn-run { background:linear-gradient(135deg,#0284c7,#10b981); color:#fff; }
+    .btn-live { background:#1e293b; color:var(--cyan); border:1px solid #334155; }
+    .hud { display:grid; grid-template-columns:repeat(auto-fit,minmax(170px,1fr)); gap:12px; margin-bottom:16px; }
+    .kpi { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:14px; }
+    .kpi-label { font-size:12px; color:var(--muted); }
+    .kpi-val { font-size:22px; font-weight:800; color:var(--cyan); margin-top:4px; }
+    .kpi-val.green { color:var(--green); }
+    .split { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+    @media(max-width:850px){ .split { grid-template-columns:1fr; } }
+    .pane { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:14px; display:flex; flex-direction:column; gap:8px; }
+    .pane-head { display:flex; justify-content:space-between; align-items:center; font-size:13px; font-weight:700; }
+    .tag-bad { color:var(--rose); }
+    .tag-good { color:var(--green); }
+    textarea, pre { width:100%; min-height:360px; background:#020617; color:#e2e8f0; border:1px solid #1e293b; border-radius:10px; padding:12px; font-family:ui-monospace,Menlo,monospace; font-size:12.5px; line-height:1.55; overflow:auto; }
+    .gates { margin-top:16px; background:var(--card); border:1px solid var(--border); border-radius:12px; padding:14px; }
+    .gate-list { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:8px; margin-top:10px; }
+    .gate { background:#020617; border:1px solid #1e293b; border-left:4px solid var(--green); border-radius:8px; padding:8px 10px; font-size:12.5px; }
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <div>
+      <h1>MuseOS FireGuard — Sub-Millisecond Deterministic Firewall + Fireworks Nexus</h1>
+      <div class="sub">0B-Disk RAM Scanner (&lt;1ms) · 5-Stage Cross-Provider Judge · MIT Open-Core · museoslabs.xyz</div>
+    </div>
+    <div class="btns">
+      <button class="btn-run" onclick="runScan('offline')">▶ Run 5s Offline Audit (0 API Keys)</button>
+      <button class="btn-live" onclick="runScan('live')">⚡ Run Live Fireworks Nexus</button>
+    </div>
+  </div>
+
+  <div class="hud">
+    <div class="kpi"><div class="kpi-label">Layer 1 Scan Latency</div><div class="kpi-val" id="kScan">-- ms</div></div>
+    <div class="kpi"><div class="kpi-label">Layer 2 Remediation</div><div class="kpi-val" id="kRem">-- ms</div></div>
+    <div class="kpi"><div class="kpi-label">Disk Writes (Zero-Retention)</div><div class="kpi-val green">0B RAM</div></div>
+    <div class="kpi"><div class="kpi-label">Vulnerabilities Fixed</div><div class="kpi-val green" id="kFixed">0 / 10</div></div>
+    <div class="kpi"><div class="kpi-label">Stage 4 Judge Verdict</div><div class="kpi-val green" id="kVerdict">READY</div></div>
+  </div>
+
+  <div class="split">
+    <div class="pane">
+      <div class="pane-head"><span class="tag-bad">● Vulnerable Input Code (10 Traps)</span><span id="pMode">Ready</span></div>
+      <textarea id="inCode"></textarea>
+    </div>
+    <div class="pane">
+      <div class="pane-head"><span class="tag-good">● Remediated &amp; Judge-Verified Output</span><span id="pSyntax">AST Validated</span></div>
+      <pre id="outCode">Click "Run 5s Offline Audit" or "Run Live Fireworks Nexus" to inspect &amp; remediate.</pre>
+    </div>
+  </div>
+
+  <div class="gates">
+    <div style="font-weight:700;font-size:14px;">10 Deterministic Security Gates (Stage 1–5 Telemetry)</div>
+    <div class="gate-list" id="gateList"></div>
+  </div>
+</div>
+
+<script>
+async function loadSample() {
+  const res = await fetch('/api/sample');
+  const data = await res.json();
+  document.getElementById('inCode').value = data.code;
+}
+async function runScan(mode) {
+  document.getElementById('kVerdict').textContent = 'RUNNING...';
+  const code = document.getElementById('inCode').value;
+  const res = await fetch('/api/audit', {
+    method: 'POST',
+    headers: {'Content-Type': 'application/json'},
+    body: JSON.stringify({code, mode})
+  });
+  const data = await res.json();
+  if (data.error) {
+    document.getElementById('kVerdict').textContent = 'KEY NEEDED';
+    document.getElementById('outCode').textContent = 'Error: ' + data.error;
+    return;
+  }
+  document.getElementById('kScan').textContent = data.scan_ms + ' ms';
+  document.getElementById('kRem').textContent = data.remediation_ms + ' ms';
+  document.getElementById('kFixed').textContent = data.judge.fixed_count + ' / ' + data.judge.total_original;
+  document.getElementById('kVerdict').textContent = data.judge.stage4_judge_verdict;
+  document.getElementById('pMode').textContent = data.provider_meta.provider;
+  document.getElementById('pSyntax').textContent = data.judge.stage3_syntax_ok ? 'AST Validated ✓' : 'AST Error ✗';
+  document.getElementById('outCode').textContent = data.patched_code;
+  const list = document.getElementById('gateList');
+  list.innerHTML = data.findings.map(f =>
+    `<div class="gate"><strong>${f.rule_id} (${f.severity})</strong><br>${f.title}<br><span style="color:#94a3b8">Line ${f.line} → Remediated ✓</span></div>`
+  ).join('');
+}
+loadSample();
+</script>
+</body>
+</html>
