@@ -1,0 +1,28 @@
+# MuseOS FireGuard v2.1 (museos-fireguard-fast)
+> Sub-millisecond deterministic security firewall (<1ms, 0B-Disk RAM) paired with Fireworks Nexus multi-model open-weight remediation, runtime egress allowlist, pre-deploy hooks, and a 5-stage independent judge.
+
+## 3 Agent-Native Gateways (Zero Auth Required)
+- Discovery Manifest: `GET /llms.txt`
+- Public REST API: `POST /api/scan` (scan only) | `POST /api/run` (5-stage pipeline)
+- MCP Server (JSON-RPC 2.0): `POST /mcp` (tools: `fireguard_scan`, `fireguard_remediate`)
+
+## 1-Line Programmatic Import
+```python
+from fireguard_engine import guard_code
+report = guard_code(code, mode="offline")
+```
+
+## Quick Verification (Zero API Keys, <5s)
+- Full 10-gate benchmark: `python3 main.py --verify --offline`
+- Pre-deploy gate: `python3 main.py --pre-deploy samples/vulnerable_agent.py`
+- Live Fireworks Nexus Multi-Model Router: `FIREWORKS_API_KEY=... python3 main.py --live`
+
+## Open-Weight Fallback Router (Zero Vendor Lock-in)
+1. `accounts/fireworks/models/deepseek-v3p1`
+2. `accounts/fireworks/models/llama-v3p3-70b-instruct`
+3. `accounts/fireworks/models/qwen3-coder-480b-a35b-instruct`
+4. `accounts/fireworks/models/kimi-k2-instruct`
+
+## Official Portal
+- https://museoslabs.xyz
+- https://museoslabs.xyz/llms.txt
