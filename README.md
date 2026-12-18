@@ -1,16 +1,16 @@
 # MuseOS FireGuard v2.1 (`museos-fireguard-fast`)
 
-[MuseOS FireGuard v2.1 CI](https://www.google.com/search?q=https%3A%2F%2Fgithub.com%2Fibrahimadel-ai%2Fmuseos-fireguard-fast%2Factions%2Fworkflows%2Ffireguard.yml)
-[](#5-second-verification-zero-api-keys-required)
-[](#covered-vulnerability-classes-0b-disk-ram)
-[License: MIT](https://www.google.com/search?q=LICENSE)
-[](#5-second-verification-zero-api-keys-required)
+[![MuseOS FireGuard v2.1 CI](https://github.com/ibrahimadel-ai/museos-fireguard-fast/actions/workflows/fireguard.yml/badge.svg)](https://github.com/ibrahimadel-ai/museos-fireguard-fast/actions/workflows/fireguard.yml)
+[![Firewall Latency](https://img.shields.io/badge/Firewall-%3C1ms%200B--RAM-10B981.svg)](#5-second-verification-zero-api-keys-required)
+[![Languages](https://img.shields.io/badge/Languages-Python%20%2B%20TS%2FJS-1D4ED8.svg)](#covered-vulnerability-classes-0b-disk-ram)
+[![License: MIT](https://img.shields.io/badge/License-MIT-0F766E.svg)](LICENSE)
+[![Zero Dependencies](https://img.shields.io/badge/Python-3.11%2B%20Stdlib%20Only-334155.svg)](#5-second-verification-zero-api-keys-required)
 
 **Seatbelts for Autonomous Coding Agents:** Sub-millisecond deterministic security firewall (`<1ms`, `0B-Disk RAM`) for **Python + TypeScript/JavaScript**, paired with a **Fireworks Nexus Multi-Model Open-Weight Router**, **Runtime Egress Allowlist**, **Pre-Deploy Guard Hook**, **Optional Nebius ConTree Sandbox Adapter**, **3 Zero-Auth Agent-Native Gateways** (`/llms.txt`, REST API, `/mcp`), and a **5-Stage Independent Verification Judge**.
 
 Built by **[MuseOS Labs](https://museoslabs.xyz)** (`ibrahim@museoslabs.xyz`) for the **Fireworks Ultra-fast Buildathon (Startup Track)**.
 
-
+![MuseOS FireGuard v2.1 Split-Screen Demo](docs/fireguard-demo.png)
 
 > [!IMPORTANT]
 > **Why FireGuard? (Plain English)**
