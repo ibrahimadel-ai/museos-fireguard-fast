@@ -80,7 +80,7 @@ async function loadSample() {
 async function runScan(mode) {
   document.getElementById('kVerdict').textContent = 'RUNNING...';
   const code = document.getElementById('inCode').value;
-  const res = await fetch('/api/audit', {
+  const res = await fetch('/api/run', {
     method: 'POST',
     headers: {'Content-Type': 'application/json'},
     body: JSON.stringify({code, mode})
